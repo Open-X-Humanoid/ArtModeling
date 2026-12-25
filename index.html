@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="ArtModeling: an instance-matched collection of articulated objects, real observations, interaction sequences and USD assets.">
+  <title>ArtModeling | ICLR 2027</title>
+  <link rel="preload" href="assets/objects/letter_tray1/gallery.webp?v=20261115-rgb1" as="image">
+  <link rel="icon" href="assets/project/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/project/overview.jpg">
+  <link rel="preload" as="font" crossorigin href="assets/project/dm-sans-700.woff2" type="font/woff2">
+  <link rel="stylesheet" href="styles.css?v=iclr2027-wide">
+  <script src="app.js?v=20261116-physics2" defer></script>
+  <script src="comparison-carousel.js?v=20261115-video1" defer></script>
+  <script src="experiment-carousel.js?v=20261116-autoplay2" defer></script>
+  <script defer src="project.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="shell nav-row">
+      <a class="brand" href="#top"><svg width="33" height="32" viewBox="0 0 36 32" aria-hidden="true"><path d="M4 27 18 6" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="m18 6 14 21" stroke="#f4633f" stroke-width="6" stroke-linecap="round"/><circle cx="18" cy="6" r="4.4" fill="#f4633f" stroke="white" stroke-width="1.6"/></svg>ArtModeling</a>
+      <nav id="navigation" aria-label="Project sections">
+        <a href="#real-world-captures">Captures</a>
+        <a href="#digital-assets">Object gallery</a>
+        <a href="#interaction-sequences">Interactions</a>
+        <a href="#physical-fidelity-evaluation">Evaluation</a>
+        <a href="#asset-comparison">Comparison</a>
+        <a href="#solveradapt">Tools</a>
+      </nav>
+      <a class="repo" href="https://github.com/artmodeling-iclr/artmodeling-iclr"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.18.55-.39v-1.5c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.18-.89-1.18-.72-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.96 0-.87.31-1.59.82-2.15-.08-.2-.35-1.02.08-2.12 0 0 .67-.21 2.2.82a7.68 7.68 0 0 1 4 0c1.52-1.03 2.2-.82 2.2-.82.43 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.08-1.88 3.75-3.66 3.95.28.25.54.74.54 1.49v2.21c0 .21.14.46.55.39A8 8 0 0 0 8 0Z"/></svg> GitHub <span aria-hidden="true">↗</span></a>
+      <button id="menu" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Toggle navigation"><span></span><span></span></button>
+    </div>
+  </header>
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="project-title">
+      <div class="shell introduction">
+        <div class="heading-block">
+          <p class="eyebrow">ICLR 2027</p>
+          <h1 id="project-title"><span class="hero-name">Art<span>Modeling</span></span><span class="sr">: </span>An Instance-Matched Dataset and Benchmark for <span class="keep">Articulated-Object</span> Perception and Dynamics</h1>
+        </div>
+        <div class="people">
+          <p class="project-authors">
+            <span>Haowen Wang<sup>1</sup>,</span>
+            <span>Rui Jian<sup>1</sup>,</span>
+            <span>Bo Jiang<sup>1</sup>,</span>
+            <span>Xiaoping Yuan<sup>2</sup>,</span>
+            <span>Yakun Huang<sup>2</sup>,</span>
+            <span>Yuheng Zhang<sup>3</sup>,</span>
+            <span>Yousong Xue,</span>
+            <span>Zhao Jin<sup>4</sup>,</span>
+            <span>Zhengping Che<sup>3</sup>,</span>
+            <span>Jian Tang<sup>3</sup></span>
+          </p>
+          <ul class="project-affiliations" aria-label="Author affiliations">
+            <li><sup>1</sup> Anhui University</li>
+            <li><sup>2</sup> Beijing University of Posts and Telecommunications</li>
+            <li><sup>3</sup> Beijing Humanoid Robot Innovation Center</li>
+            <li><sup>4</sup> Syracuse University</li>
+          </ul>
+        </div>
+        <figure class="film" id="overview">
+          <div class="player">
+            <video id="overview-player" controls autoplay muted loop playsinline preload="auto" poster="assets/project/overview.jpg" width="1920" height="1080" aria-label="ArtModeling project overview, silent with English on-screen text" aria-describedby="summary" src="assets/project/overview.mp4">
+              <a href="assets/project/overview.mp4">Watch the project overview</a>
+            </video>
+          </div>
+          <figcaption class="chapters" aria-label="Video chapters">
+            <button type="button" data-start="0"><time>00:00</time>Overview</button>
+            <button type="button" data-start="13"><time>00:13</time>Capture</button>
+            <button type="button" data-start="33"><time>00:33</time>Alignment</button>
+            <button type="button" data-start="57"><time>00:57</time>Joints</button>
+            <button type="button" data-start="75"><time>01:15</time>Physics</button>
+            <button type="button" data-start="88"><time>01:28</time>Tools</button>
+          </figcaption>
+        </figure>
+        <div class="hero-actions">
+          <a class="button" href="#digital-assets">Browse nine objects <span aria-hidden="true">↓</span></a>
+          <a class="button light" href="#solveradapt">SolverAdapt <span aria-hidden="true">↓</span></a>
+          <a class="button light" href="#alignment">Alignment example <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+      <div class="shell scope">
+        <p id="summary">Each real object is paired with its own articulated USD model. Compare shape, joint motion and physical behavior against the same object.</p>
+        <dl>
+          <div><dt>Matched objects</dt><dd>497</dd></div>
+          <div><dt>Categories</dt><dd>43</dd></div>
+          <div><dt>USD assets</dt><dd>1,500</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="section shell" id="structure" aria-labelledby="structure-title">
+        <div class="section-heading" id="real-world-captures">
+          <div>
+            <a class="section-number-link" href="#real-world-captures" aria-label="Direct link to Captured Object Views">Section 01 <span aria-hidden="true">#</span></a>
+            <h2 id="structure-title">Captured Object Views</h2>
+          </div>
+          <p>Select a view to inspect the drawer at two positions, see the underside of the cabinet or examine the object mask.</p>
+        </div>
+      <div class="capture-grid">
+        <figure class="focus-view">
+          <img id="capture-image" width="1100" height="619" src="assets/objects/cabinet16/end.webp" alt="Cabinet with its lower drawer extended">
+          <figcaption><span>Cabinet</span><span id="capture-name" aria-live="polite">End state</span></figcaption>
+        </figure>
+        <div class="captures" role="group" aria-label="Choose a captured view of the cabinet">
+          <button type="button" aria-pressed="false">
+            <img src="assets/objects/cabinet16/start.webp" alt="Cabinet with its lower drawer partly open">
+            <span><b>Start state</b>Initial drawer position</span>
+          </button>
+          <button type="button" aria-pressed="true">
+            <img src="assets/objects/cabinet16/end.webp" alt="Cabinet with its lower drawer extended">
+            <span><b>End state</b>Extended drawer</span>
+          </button>
+          <button type="button" aria-pressed="false">
+            <img src="assets/objects/cabinet16/supplemental.webp" alt="View of the underside of the cabinet">
+            <span><b>Supplemental view</b>Underside of the cabinet</span>
+          </button>
+          <button type="button" aria-pressed="false">
+            <img src="assets/objects/cabinet16/end-mask.webp" alt="Cabinet isolated on a black background">
+            <span><b>Object mask</b>Masked RGB image</span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="section tint" id="instances" aria-labelledby="instances-title">
+      <div class="shell">
+        <div class="section-heading" id="digital-assets">
+          <div>
+            <a class="section-number-link" href="#digital-assets" aria-label="Direct link to Dataset Showcase">Section 02 <span aria-hidden="true">#</span></a>
+            <h2 id="instances-title">Dataset Showcase</h2>
+          </div>
+          <p>Switch between USD renders and real photographs. Select an object to explore its motion, captures and estimated physical properties.</p>
+        </div>
+        <div class="switch-row">
+          <div class="segmented" role="group" aria-label="Gallery display">
+            <button type="button" data-view="model" aria-pressed="true">USD models</button>
+            <button type="button" data-view="real" aria-pressed="false">Real captures</button>
+          </div>
+        </div>
+        <div class="object-grid" id="object-grid">
+          <button type="button" class="object-card" data-id="letter_tray1" data-tone="silver" aria-label="View Letter Tray data">
+            <span class="object-visual"><img class="render" loading="lazy" src="assets/objects/letter_tray1/poster.webp" alt=""><img class="photo" loading="lazy" src="assets/objects/letter_tray1/gallery.webp?v=20261115-rgb1" alt=""><span class="card-visual-arrow" aria-hidden="true">↗</span></span>
+            <span class="object-info"><strong>Letter Tray</strong></span>
+          </button>
+          <button type="button" class="object-card" data-id="cabinet17" data-tone="sage" aria-label="View Cabinet data">
+            <span class="object-visual"><img class="render" loading="lazy" src="assets/objects/cabinet17/poster.webp" alt=""><img class="photo" loading="lazy" src="assets/objects/cabinet17/gallery.webp?v=20261115-rgb1" alt=""><span class="card-visual-arrow" aria-hidden="true">↗</span></span>
+            <span class="object-info"><strong>Cabinet</strong></span>
+          </button>
+          <button type="button" class="object-card" data-id="dressing_case2" data-tone="amber" aria-label="View Dressing Case data">
+            <span class="object-visual"><img class="render" loading="lazy" src="assets/objects/dressing_case2/poster.webp" alt=""><img class="photo" loading="lazy" src="assets/objects/dressing_case2/gallery.webp?v=20261115-rgb1" alt=""><span class="card-visual-arrow" aria-hidden="true">↗</span></span>
+            <span class="object-info"><strong>Dressing Case</strong></span>
+          </button>
+          <button type="button" class="object-card" data-id="firstkit2" data-tone="mint" aria-label="View First Aid Kit data">
+            <span class="object-visual"><img class="render" loading="lazy" src="assets/objects/firstkit2/poster.webp" alt=""><img class="photo" loading="lazy" src="assets/objects/firstkit2/gallery.webp?v=20261115-full-kit2" alt=""><span class="card-visual-arrow" aria-hidden="true">↗</span></span>
+            <span class="object-info"><strong>First Aid Kit</strong></span>
+          </button>
+          <button type="button" class="object-card" data-id="fryer1" data-tone="lime" aria-label="View Air Fryer data">
+            <span class="object-visual"><img class="render" loading="lazy" src="assets/objects/fryer1/poster.webp" alt=""><img class="photo" loading="lazy" src="assets/objects/fryer1/gallery.webp?v=20261115-rgb1" alt=""><span class="card-visual-arrow" aria-hidden="true">↗</span></span>
+            <span class="object-info"><strong>Air Fryer</strong></span>
+          </button>
+          <button type="button" class="object-card" data-id="laptop1" data-tone="silver" aria-label="View Laptop data">
+            <span class="object-visual"><img class="render" loading="lazy" src="assets/objects/laptop1/poster.webp" alt=""><img class="photo" loading="lazy" src="assets/objects/laptop1/gallery.webp?v=20261115-rgb1" alt=""><span class="card-visual-arrow" aria-hidden="true">↗</span></span>
+            <span class="object-info"><strong>Laptop</strong></span>
+          </button>
+          <button type="button" class="object-card" data-id="microwave1" data-tone="ice" aria-label="View Microwave data">
+            <span class="object-visual"><img class="render" loading="lazy" src="assets/objects/microwave1/poster.webp" alt=""><img class="photo" loading="lazy" src="assets/objects/microwave1/gallery.webp?v=20261115-rgb1" alt=""><span class="card-visual-arrow" aria-hidden="true">↗</span></span>
+            <span class="object-info"><strong>Microwave</strong></span>
+          </button>
+          <button type="button" class="object-card" data-id="oven4" data-tone="coral" aria-label="View Oven data">
+            <span class="object-visual"><img class="render" loading="lazy" src="assets/objects/oven4/poster.webp" alt=""><img class="photo" loading="lazy" src="assets/objects/oven4/gallery.webp?v=20261115-rgb1" alt=""><span class="card-visual-arrow" aria-hidden="true">↗</span></span>
+            <span class="object-info"><strong>Oven</strong></span>
+          </button>
+          <button type="button" class="object-card" data-id="ricebucket1" data-tone="cream" aria-label="View Rice Bucket data">
+            <span class="object-visual"><img class="render" loading="lazy" src="assets/objects/ricebucket1/poster.webp" alt=""><img class="photo" loading="lazy" src="assets/objects/ricebucket1/gallery.webp?v=20261115-rgb1" alt=""><span class="card-visual-arrow" aria-hidden="true">↗</span></span>
+            <span class="object-info"><strong>Rice Bucket</strong></span>
+          </button>
+        </div>
+      </div>
+    </section>
+    <section class="section dark" id="motion" aria-labelledby="motion-title">
+      <div class="shell">
+        <div class="section-heading" id="interaction-sequences">
+          <div>
+            <a class="section-number-link" href="#interaction-sequences" aria-label="Direct link to RGB and Depth Interactions">Section 03 <span aria-hidden="true">#</span></a>
+            <h2 id="motion-title">RGB and Depth Interactions</h2>
+          </div>
+          <p>Follow one drawer through a recorded interaction. The RGB view shows appearance, while the colors in the depth view encode distance from the camera.</p>
+        </div>
+        <div class="motion-pair">
+          <figure><figcaption><span>RGB capture</span>Cabinet</figcaption>
+            <img class="animated-preview" src="assets/objects/cabinet16/motion.webp" data-still="assets/objects/cabinet16/end.webp" alt="RGB recording of the drawer moving"></figure>
+          <figure><figcaption><span>Depth capture</span><i class="depth-key" aria-hidden="true"></i></figcaption>
+            <img class="animated-preview" src="assets/objects/cabinet16/depth.webp" data-still="assets/project/depth.webp" alt="Colorized depth recording of the same drawer movement"></figure>
+        </div>
+        <div class="scrub" hidden>
+          <button type="button" id="play-motion">Pause</button>
+          <input type="range" min="1" max="30" value="1" aria-label="Interaction frame">
+          <output>01 / 30</output>
+        </div>
+      </div>
+    </section>
+    <section class="section shell" id="experiments" aria-labelledby="experiments-title">
+        <div class="section-heading" id="physical-fidelity-evaluation">
+          <div>
+            <a class="section-number-link" href="#physical-fidelity-evaluation" aria-label="Direct link to Physical Fidelity Evaluation">Section 04 <span aria-hidden="true">#</span></a>
+            <h2 id="experiments-title">Physical Fidelity Evaluation</h2>
+          </div>
+          <p>We compare simulated joint motion with measurements from optical–inertial motion capture. We vary the suspended mass, added load or direction of pull while keeping each object’s physical parameters fixed.</p>
+        </div>
+      <div class="experiment-carousel" aria-label="Physical fidelity evaluations" aria-roledescription="carousel">
+        <button class="comparison-arrow comparison-arrow-prev" id="experiment-prev" type="button" aria-label="Previous evaluation" aria-controls="experiment-viewport">&#8249;</button>
+        <div class="experiment-viewport" id="experiment-viewport" tabindex="0" aria-label="Physical fidelity evaluations; use left and right arrow keys to browse">
+          <div class="experiment-slide experiment-grid" data-label="Cabinet" aria-label="Cabinet evaluation, 1 of 3">
+            <figure class="experiment-frame">
+              <img src="assets/experiments/cap-motion.jpg" alt="Optical-inertial motion capture system, weights, pulley assembly, and retroreflective markers">
+              <figcaption>Motion capture setup<span class="setup-note">A suspended weight pulls the drawer via a pulley. Markers on the drawer and frame let us measure how far the drawer moves.</span></figcaption>
+            </figure>
+            <figure class="experiment-frame">
+              <video controls muted playsinline loop preload="none" poster="assets/experiments/cabinet17-poster.webp" aria-label="Real-world and simulated Cabinet drawer motion">
+                <source src="assets/experiments/cabinet17.mp4" type="video/mp4">
+                Your browser does not support this video.
+              </video>
+              <figcaption>Real and simulated drawer motion</figcaption>
+            </figure>
+            <figure class="experiment-frame">
+              <video controls muted playsinline loop preload="none" poster="assets/experiments/cabinet17-curve-poster.webp" aria-label="Cabinet joint trajectory: optical motion capture compared with simulation">
+                <source src="assets/experiments/cabinet17-curve.mp4" type="video/mp4">
+                Your browser does not support this video.
+              </video>
+              <figcaption>Measured and simulated trajectories</figcaption>
+            </figure>
+          </div>
+          <div class="experiment-slide experiment-grid experiment-grid-pair" data-label="Letter Tray" aria-label="Letter Tray evaluation, 2 of 3">
+            <figure class="experiment-frame">
+              <video controls muted playsinline loop preload="none" poster="assets/experiments/letter-tray2-poster.webp" aria-label="Real-world and simulated Letter Tray motion">
+                <source src="assets/experiments/letter-tray2.mp4?v=20261116-h264" type="video/mp4">
+                Your browser does not support this video.
+              </video>
+              <figcaption>Real and simulated tray motion</figcaption>
+            </figure>
+            <figure class="experiment-frame">
+              <video controls muted playsinline loop preload="none" poster="assets/experiments/letter-tray2-curve-poster.webp" aria-label="Letter Tray joint trajectory: optical motion capture compared with simulation">
+                <source src="assets/experiments/letter-tray2-curve.mp4" type="video/mp4">
+                Your browser does not support this video.
+              </video>
+              <figcaption>Measured and simulated trajectories</figcaption>
+            </figure>
+          </div>
+          <div class="experiment-slide experiment-grid experiment-grid-pair" data-label="Laptop Stand" aria-label="Laptop Stand evaluation, 3 of 3">
+            <figure class="experiment-frame">
+              <video controls muted playsinline loop preload="none" aria-label="Real-world and simulated Laptop Stand motion">
+                <source src="assets/experiments/support5.mp4?v=20261118-support5" type="video/mp4">
+                Your browser does not support this video.
+              </video>
+              <figcaption>Real and simulated stand motion</figcaption>
+            </figure>
+            <figure class="experiment-frame">
+              <video controls muted playsinline loop preload="none" aria-label="Laptop Stand joint trajectory: optical motion capture compared with simulation">
+                <source src="assets/experiments/support5-curve.mp4?v=20261118-support5" type="video/mp4">
+                Your browser does not support this video.
+              </video>
+              <figcaption>Measured and simulated trajectories</figcaption>
+            </figure>
+          </div>
+        </div>
+        <button class="comparison-arrow comparison-arrow-next" id="experiment-next" type="button" aria-label="Next evaluation" aria-controls="experiment-viewport">&#8250;</button>
+      </div>
+      <div class="comparison-dots" id="experiment-dots" aria-label="Choose a physical fidelity evaluation"></div>
+    </section>
+    <section class="section tint" id="asset-comparison" aria-labelledby="comparison-title">
+      <div class="shell">
+        <div class="section-heading" id="asset-comparison-heading">
+          <div>
+            <a class="section-number-link" href="#asset-comparison" aria-label="Direct link to Asset Comparison with Astra">Section 05 <span aria-hidden="true">#</span></a>
+            <h2 id="comparison-title">Asset Comparison with Astra</h2>
+          </div>
+          <p>Select an object below to view the photograph, the articulated reference model and both reconstructions side by side.</p>
+        </div>
+      <div class="comparison-carousel" aria-label="ArtModeling and Astra asset comparisons" aria-roledescription="carousel">
+        <button class="comparison-arrow comparison-arrow-prev" id="comparison-prev" type="button" aria-label="Previous comparison" aria-controls="comparison-viewport">&#8249;</button>
+        <div class="comparison-viewport" id="comparison-viewport" tabindex="0" aria-label="Asset comparisons; use left and right arrow keys to browse">
+          <figure class="comparison-slide" data-label="Basket" aria-label="Basket comparison, 1 of 10">
+            <div class="comparison-real-panel"><span class="comparison-panel-label">Real-world object</span><div class="comparison-real-image"><img src="assets/comparisons/basket-real.webp" alt="Real-world basket" loading="lazy" decoding="async"></div></div>
+            <div class="comparison-video-panel"><span class="comparison-panel-label">Digital asset comparison</span><video controls muted loop playsinline preload="none" aria-label="Basket model comparison with Astra"><source src="assets/comparisons/basket.mp4?v=20261117-refresh3" type="video/mp4">Your browser does not support this video.</video></div>
+          </figure>
+          <figure class="comparison-slide" data-label="Cabinet" aria-label="Cabinet comparison, 2 of 10">
+            <div class="comparison-real-panel"><span class="comparison-panel-label">Real-world object</span><div class="comparison-real-image"><img src="assets/comparisons/cabinet-real.webp" alt="Real-world cabinet" loading="lazy" decoding="async"></div></div>
+            <div class="comparison-video-panel"><span class="comparison-panel-label">Digital asset comparison</span><video controls muted loop playsinline preload="none" aria-label="Cabinet model comparison with Astra"><source src="assets/comparisons/cabinet.mp4?v=20261117-refresh1" type="video/mp4">Your browser does not support this video.</video></div>
+          </figure>
+          <figure class="comparison-slide" data-label="First Aid Kit" aria-label="First Aid Kit comparison, 3 of 10">
+            <div class="comparison-real-panel"><span class="comparison-panel-label">Real-world object</span><div class="comparison-real-image"><img src="assets/comparisons/first-aid-kit-real.webp" alt="Real-world first aid kit" loading="lazy" decoding="async"></div></div>
+            <div class="comparison-video-panel"><span class="comparison-panel-label">Digital asset comparison</span><video controls muted loop playsinline preload="none" aria-label="First Aid Kit model comparison with Astra"><source src="assets/comparisons/first-aid-kit.mp4?v=20261117-refresh1" type="video/mp4">Your browser does not support this video.</video></div>
+          </figure>
+          <figure class="comparison-slide" data-label="Knife" aria-label="Knife comparison, 4 of 10">
+            <div class="comparison-real-panel"><span class="comparison-panel-label">Real-world object</span><div class="comparison-real-image"><img src="assets/comparisons/knife-real.webp" alt="Real-world knife" loading="lazy" decoding="async"></div></div>
+            <div class="comparison-video-panel"><span class="comparison-panel-label">Digital asset comparison</span><video controls muted loop playsinline preload="none" aria-label="Knife model comparison with Astra"><source src="assets/comparisons/knife.mp4?v=20261117-refresh1" type="video/mp4">Your browser does not support this video.</video></div>
+          </figure>
+          <figure class="comparison-slide" data-label="Laptop" aria-label="Laptop comparison, 5 of 10">
+            <div class="comparison-real-panel"><span class="comparison-panel-label">Real-world object</span><div class="comparison-real-image"><img src="assets/comparisons/laptop-real.webp" alt="Real-world laptop" loading="lazy" decoding="async"></div></div>
+            <div class="comparison-video-panel"><span class="comparison-panel-label">Digital asset comparison</span><video controls muted loop playsinline preload="none" aria-label="Laptop model comparison with Astra"><source src="assets/comparisons/laptop.mp4?v=20261117-refresh2" type="video/mp4">Your browser does not support this video.</video></div>
+          </figure>
+          <figure class="comparison-slide" data-label="Letter Tray" aria-label="Letter Tray comparison, 6 of 10">
+            <div class="comparison-real-panel"><span class="comparison-panel-label">Real-world object</span><div class="comparison-real-image"><img src="assets/comparisons/letter-tray-real.webp" alt="Real-world letter tray" loading="lazy" decoding="async"></div></div>
+            <div class="comparison-video-panel"><span class="comparison-panel-label">Digital asset comparison</span><video controls muted loop playsinline preload="none" aria-label="Letter Tray model comparison with Astra"><source src="assets/comparisons/letter-tray.mp4?v=20261117-refresh1" type="video/mp4">Your browser does not support this video.</video></div>
+          </figure>
+          <figure class="comparison-slide" data-label="Oven" aria-label="Oven comparison, 7 of 10">
+            <div class="comparison-real-panel"><span class="comparison-panel-label">Real-world object</span><div class="comparison-real-image"><img src="assets/comparisons/oven-real.webp" alt="Real-world oven" loading="lazy" decoding="async"></div></div>
+            <div class="comparison-video-panel"><span class="comparison-panel-label">Digital asset comparison</span><video controls muted loop playsinline preload="none" aria-label="Oven model comparison with Astra"><source src="assets/comparisons/oven.mp4?v=20261117-refresh1" type="video/mp4">Your browser does not support this video.</video></div>
+          </figure>
+          <figure class="comparison-slide" data-label="Rice Cooker" aria-label="Rice Cooker comparison, 8 of 10">
+            <div class="comparison-real-panel"><span class="comparison-panel-label">Real-world object</span><div class="comparison-real-image"><img src="assets/comparisons/rice-cooker-real.webp" alt="Real-world rice cooker" loading="lazy" decoding="async"></div></div>
+            <div class="comparison-video-panel"><span class="comparison-panel-label">Digital asset comparison</span><video controls muted loop playsinline preload="none" aria-label="Rice Cooker model comparison with Astra"><source src="assets/comparisons/rice-cooker.mp4?v=20261117-refresh1" type="video/mp4">Your browser does not support this video.</video></div>
+          </figure>
+          <figure class="comparison-slide" data-label="Scissors" aria-label="Scissors comparison, 9 of 10">
+            <div class="comparison-real-panel"><span class="comparison-panel-label">Real-world object</span><div class="comparison-real-image"><img src="assets/comparisons/scissors-real.webp" alt="Real-world scissors" loading="lazy" decoding="async"></div></div>
+            <div class="comparison-video-panel"><span class="comparison-panel-label">Digital asset comparison</span><video controls muted loop playsinline preload="none" aria-label="Scissors model comparison with Astra"><source src="assets/comparisons/scissors.mp4?v=20261117-refresh1" type="video/mp4">Your browser does not support this video.</video></div>
+          </figure>
+          <figure class="comparison-slide" data-label="Laptop Stand" aria-label="Laptop stand comparison, 10 of 10">
+            <div class="comparison-real-panel"><span class="comparison-panel-label">Real-world object</span><div class="comparison-real-image"><img src="assets/comparisons/adjustable-stand-real.webp" alt="Real-world adjustable stand" loading="lazy" decoding="async"></div></div>
+            <div class="comparison-video-panel"><span class="comparison-panel-label">Digital asset comparison</span><video controls muted loop playsinline preload="none" aria-label="Support model comparison with Astra"><source src="assets/comparisons/adjustable-stand.mp4?v=20261117-refresh2" type="video/mp4">Your browser does not support this video.</video></div>
+          </figure>
+        </div>
+        <button class="comparison-arrow comparison-arrow-next" id="comparison-next" type="button" aria-label="Next comparison" aria-controls="comparison-viewport">&#8250;</button>
+      </div>
+      <div class="comparison-dots" id="comparison-dots" aria-label="Choose an asset comparison"></div>
+      </div>
+    </section>
+    <section class="section shell" id="solveradapt" aria-labelledby="solveradapt-title">
+        <div class="section-heading">
+          <div>
+            <a class="section-number-link" href="#solveradapt" aria-label="Direct link to SolverAdapt">Section 06 <span aria-hidden="true">#</span></a>
+            <h2 id="solveradapt-title">SolverAdapt</h2>
+          </div>
+          <p>Inspect joint limits and test drive settings on an articulated USD model. The online version shows the interface. Opening and saving USD files requires the local Python service.</p>
+        </div>
+      <div class="tool">
+        <figure class="demo">
+          <div class="demo-label">Cabinet <span>Prismatic joint</span></div>
+          <div class="drawer" role="img" aria-label="Rendered Cabinet with a sliding upper drawer"></div>
+          <figcaption><label for="drawer-control">Upper drawer</label><input id="drawer-control" type="range" min="0" max="24" value="18" aria-valuetext="75% open"><output for="drawer-control">75%</output></figcaption>
+        </figure>
+        <div class="instructions">
+          <h3>Run the local workbench</h3>
+          <ol>
+            <li><b>Install once.</b> On Windows 10 or later with 64-bit Python 3.11, extract the <a href="solveradapt/solveradapt-local.zip" download>workbench ZIP</a> and run <code>setup_solveradapt.bat</code>.</li>
+            <li><b>Open a model.</b> Run <code>run_solveradapt.bat</code>, open the local URL it prints and choose a copy of a USD file. <a href="solveradapt/model.zip" download>Download sample USD models</a>.</li>
+            <li><b>Test and save.</b> Choose a joint, adjust the drive and preview the response. Save writes to the selected file. Verify the result in Isaac Sim or PhysX.</li>
+          </ol>
+          <div class="actions"><a class="button" href="solveradapt/index.html">Preview SolverAdapt <span aria-hidden="true">↗</span></a>
+          <a class="inline" href="https://github.com/artmodeling-iclr/artmodeling-iclr/tree/main/solveradapt">SolverAdapt setup ↗</a></div>
+        </div>
+      </div>
+      <aside class="alignment" id="alignment">
+        <div class="example-copy">
+          <h3>Articulated Alignment</h3>
+          <p>We provide an alignment example with a textured USD model, measured meshes, camera calibration and reference renders for two articulation states.</p>
+          <div class="actions">
+            <a class="button" download="alignment-example.zip" href="assets/examples/cabinet20.zip">Download example <span aria-hidden="true">↓</span></a>
+            <a class="inline" href="https://github.com/artmodeling-iclr/artmodeling-iclr/tree/main/articulated_alignment">Alignment guide ↗</a>
+          </div>
+        </div>
+        <div class="example-renders" role="group" aria-label="Alignment example reference renders">
+          <figure><img loading="lazy" src="articulated_alignment/data/cabinet20/reference/start/rgba.png" alt="Reference render with the door open" width="1280" height="720"><figcaption>Start state</figcaption></figure>
+          <figure><img loading="lazy" src="articulated_alignment/data/cabinet20/reference/end/rgba.png" alt="Reference render with the door partly closed" width="1280" height="720"><figcaption>End state</figcaption></figure>
+        </div>
+      </aside>
+    </section>
+  </main>
+  <footer><div class="shell"><a class="brand" href="#top"><svg width="33" height="32" viewBox="0 0 36 32" aria-hidden="true"><path d="M4 27 18 6" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="m18 6 14 21" stroke="#f4633f" stroke-width="6" stroke-linecap="round"/><circle cx="18" cy="6" r="4.4" fill="#f4633f" stroke="white" stroke-width="1.6"/></svg>ArtModeling</a><a href="#top">Back to top ↑</a></div></footer>
+
+  <dialog class="instance-dialog" id="instance-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-shell">
+      <div class="dialog-header"><h2 id="dialog-title"></h2><button type="button" class="dialog-close" id="dialog-close" aria-label="Close instance viewer">×</button></div>
+      <div class="dialog-tabs" role="tablist" aria-label="Instance media">
+        <button type="button" role="tab" data-tab="start" aria-selected="true">Start state</button>
+        <button type="button" role="tab" data-tab="end" aria-selected="false">End state</button>
+        <button type="button" role="tab" data-tab="supplemental" aria-selected="false">Extra view</button>
+        <button type="button" role="tab" data-tab="motion" aria-selected="false">Interaction</button>
+        <button type="button" role="tab" data-tab="geometry" aria-selected="false">USD Asset Motion</button>
+        <button type="button" role="tab" data-tab="physics" aria-selected="false">Physical Properties</button>
+      </div>
+      <div class="dialog-content" id="dialog-content" role="tabpanel"></div>
+      <span id="dialog-category" hidden></span><span id="dialog-note" hidden></span><span id="dialog-counter" hidden></span>
+    </div>
+  </dialog>
+</body>
+</html>
